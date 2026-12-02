@@ -1,0 +1,203 @@
+# Sistemas Multimídia — Atividade Prática: Compressão de Vídeo MPEG
+
+**Disciplina:** Sistemas Multimídia  
+**Tema:** Compressão de Vídeo — MPEG / MPEG-4 AVC (H.264)  
+**Ambiente:** Google Colab / Jupyter Notebook  
+
+## Identificação
+
+- **Nome:** ________________________________________________
+- **Turma:** ____________________
+- **Data:** ____/____/________
+
+## Objetivos
+
+Nesta atividade você irá investigar como a compressão de vídeo reduz o volume de dados explorando redundâncias espaciais e temporais. A prática utiliza **FFmpeg** e o codec **H.264/AVC**, integrante da família MPEG-4.
+
+Ao final, você deverá ser capaz de:
+
+- identificar propriedades técnicas de um vídeo;
+- estimar o volume de dados de vídeo sem compressão;
+- comparar diferentes níveis de compressão;
+- relacionar qualidade visual, bitrate e tamanho do arquivo;
+- reconhecer o papel dos quadros I, P e B;
+- relacionar compressão de vídeo com aplicações de streaming.
+
+> Execute as células na ordem apresentada e responda às questões diretamente no notebook.
+
+## 1. Preparação do ambiente
+
+Verifique se o FFmpeg está disponível e importe as bibliotecas necessárias.
+
+## 2. Envio do vídeo
+
+Escolha um vídeo de **5 a 20 segundos**, preferencialmente gravado pelo celular e contendo movimento.
+
+## 3. Inspeção das propriedades do vídeo
+
+Utilize o `ffprobe` para identificar codec, resolução, FPS, duração, bitrate e tamanho.
+
+### Questão 1 — Características do vídeo
+
+1. Qual codec foi identificado?  
+**Resposta:**
+
+2. Qual é a resolução?  
+**Resposta:**
+
+3. Qual é a taxa de quadros aproximada (FPS)?  
+**Resposta:**
+
+4. Qual é a duração?  
+**Resposta:**
+
+5. Qual é o tamanho do arquivo original?  
+**Resposta:**
+
+### Questão 2 — Por que comprimir vídeos?
+
+1. Por que arquivos de vídeo tendem a exigir mais armazenamento e largura de banda do que imagens estáticas?  
+**Resposta:**
+
+2. Cite duas situações em que a compressão de vídeo é importante em sistemas multimídia.  
+**Resposta:**
+
+## 5. Compressão MPEG-4 AVC / H.264
+
+Serão geradas versões com diferentes valores de **CRF (Constant Rate Factor)**:
+
+- CRF 18
+- CRF 23
+- CRF 28
+- CRF 35
+
+Em geral, **CRF menor significa maior qualidade e arquivo maior**, enquanto CRF maior tende a aumentar a compressão.
+
+## 6. Tabela comparativa
+
+### Questão 3 — Observação dos resultados
+
+1. Qual configuração gerou o maior arquivo?  
+**Resposta:**
+
+2. Qual configuração gerou o menor arquivo?  
+**Resposta:**
+
+3. O que aconteceu com o tamanho dos arquivos à medida que o CRF aumentou? Descreva o comportamento observado.  
+**Resposta:**
+
+## 7. Comparação visual
+
+Assista às versões geradas. Observe especialmente movimento, bordas, texturas e mudanças rápidas de cena.
+
+### Questão 4 — Qualidade visual
+
+1. A partir de qual CRF a perda visual ficou claramente perceptível?  
+**Resposta:**
+
+2. Em quais regiões ou movimentos os efeitos da compressão foram mais evidentes?  
+**Resposta:**
+
+3. O menor arquivo apresentou qualidade aceitável? Justifique.  
+**Resposta:**
+
+## 8. Gráfico: CRF × tamanho
+
+### Questão 5 — Análise do gráfico
+
+A redução do tamanho do arquivo ocorre de maneira linear à medida que o CRF aumenta? Justifique com base no gráfico.
+
+**Resposta:**
+
+## 9. Redundância temporal — Quadros I, P e B
+
+Na compressão MPEG, nem todos os quadros precisam ser codificados de forma independente.
+
+- **I-frame:** quadro codificado independentemente.
+- **P-frame:** pode utilizar informações de quadros anteriores.
+- **B-frame:** pode utilizar informações de quadros anteriores e posteriores.
+
+A célula seguinte identifica os tipos de quadros presentes na versão CRF 23.
+
+### Questão 6 — Compressão temporal
+
+1. Quais tipos de quadro foram encontrados?  
+**Resposta:**
+
+2. Por que quadros P e B podem ocupar menos dados que a codificação independente de todos os quadros?  
+**Resposta:**
+
+3. Relacione esse mecanismo ao conceito de **redundância temporal**.  
+**Resposta:**
+
+## 10. Desafio — Resolução × compressão
+
+Gere uma versão do vídeo em **640 × 360**, mantendo CRF 23, e compare-a com a versão de resolução original.
+
+### Questão 7 — Resolução × compressão
+
+1. Observando os resultados, qual versão ficou menor?  
+**Resposta:**
+
+2. O que você percebeu na qualidade visual após reduzir a resolução?  
+**Resposta:**
+
+3. Em uma aplicação de streaming, em quais situações poderia ser interessante disponibilizar uma versão de menor resolução?  
+**Resposta:**
+
+## 11. Situação-problema — Compressão em uma plataforma de streaming
+
+Imagine uma plataforma que disponibiliza o mesmo vídeo em diferentes níveis de qualidade.
+
+- **Usuário A:** conexão rápida e estável, utilizando uma televisão de alta resolução.
+- **Usuário B:** conexão móvel instável, utilizando um smartphone.
+
+Responda:
+
+1. Os dois usuários deveriam necessariamente receber exatamente a mesma versão do vídeo? Justifique.  
+**Resposta:**
+
+2. Para qual usuário uma versão mais comprimida poderia ser mais adequada? Por quê?  
+**Resposta:**
+
+3. O que pode acontecer se a plataforma transmitir um vídeo de qualidade muito alta para uma conexão lenta?  
+**Resposta:**
+
+4. O que pode acontecer se a plataforma utilizar compressão excessiva?  
+**Resposta:**
+
+5. Explique por que serviços de streaming costumam disponibilizar diferentes versões do mesmo conteúdo.  
+**Resposta:**
+
+## 12. Conclusão da atividade introdutória
+
+Responda com base no que você observou nos experimentos.
+
+1. O que acontece com tamanho e qualidade quando aumentamos a compressão?  
+**Resposta:**
+
+2. Qual foi a principal diferença percebida entre as versões produzidas?  
+**Resposta:**
+
+3. O menor arquivo é necessariamente a melhor opção? Justifique.  
+**Resposta:**
+
+4. Como a resolução influencia a experiência de visualização e o tamanho do arquivo?  
+**Resposta:**
+
+5. Como os experimentos podem ser relacionados aos serviços de streaming?  
+**Resposta:**
+
+> Os fundamentos teóricos de MPEG, incluindo predição, redundância temporal e estrutura de codificação, serão aprofundados posteriormente.
+
+---
+
+## Entrega
+
+Antes de entregar:
+
+- execute todas as células;
+- mantenha tabelas, gráficos e resultados visíveis;
+- responda todas as questões no notebook;
+- salve com o padrão **Nome_Sobrenome_Compressao_MPEG.ipynb**;
+- entregue o arquivo `.ipynb` conforme orientação do professor.
